@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congratulations Infinite with Confetti</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: #f0f8ff;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      overflow: hidden;
+    }
+    h2 {
+      color: #008000;
+      margin: 5px 0;
+      font-size: 20px;
+      opacity: 0;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      opacity: 0.8;
+      top: -10px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
+
+  <script>
+    const container = document.getElementById("container");
+
+    function createConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        document.body.appendChild(confetti);
+
+        // Random position & color
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+          "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        // Remove confetti after animation
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function startMessages() {
+      container.innerHTML = ""; // clear old messages
+      let i = 1;
+      function showMessage() {
+        if (i <= 100) {
+          const message = document.createElement("h2");
+          message.textContent = "🎉 Congratulations " + i;
+          container.appendChild(message);
+          i++;
+          setTimeout(showMessage, 200); // show next after 0.2s
+        } else {
+          createConfetti(); // 🎊 launch confetti
+          setTimeout(startMessages, 3000); // restart after 3s pause
+        }
+      }
+      showMessage();
+    }
+
+    startMessages();
+  </script>
+</body>
+</html>
